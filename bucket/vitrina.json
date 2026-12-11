@@ -1,11 +1,11 @@
 {
-    "version":  "1.2.3",
+    "version":  "1.2.4",
     "description":  "Managed Vitrina interface for Firefox Developer Edition",
     "homepage":  "https://github.com/hrkcz001/vitrina",
     "license":  "Apache-2.0",
     "depends":  "versions/firefox-developer",
-    "url":  "https://github.com/hrkcz001/vitrina/releases/download/v1.2.3-vitrina/vitrina-1.2.3-windows.zip",
-    "hash":  "a61e8cacc4cfd962a0a85299fd23987680fc1d0e19cc0e16b17a84d30387b80c",
+    "url":  "https://github.com/hrkcz001/vitrina/releases/download/v1.2.4-vitrina/vitrina-1.2.4-windows.zip",
+    "hash":  "c3ca4e8b93c069fd0c552f559601f164cc59937631a69f8c101ba8c02f259729",
     "bin":  "vitrina.cmd",
     "shortcuts":  [
                       [
