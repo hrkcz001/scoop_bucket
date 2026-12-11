@@ -1,109 +1,53 @@
+<img src="docs/images/icon.svg" alt="hrkcz001's Scoop bucket icon" width="64" height="64">
+
 # hrkcz001's Scoop bucket
 
-[![Tests](https://github.com/hrkcz001/scoop_bucket/actions/workflows/ci.yml/badge.svg)](https://github.com/hrkcz001/scoop_bucket/actions/workflows/ci.yml)
+[![Tests](https://img.shields.io/github/actions/workflow/status/hrkcz001/scoop_bucket/ci.yml?branch=master&label=Tests&style=flat-square)](https://github.com/hrkcz001/scoop_bucket/actions/workflows/ci.yml) [![License: Unlicense](https://img.shields.io/badge/license-Unlicense-555555?style=flat-square)](LICENSE)
 
-Personal [Scoop](https://scoop.sh/) bucket for Windows utilities maintained by
-[Andrej Morozov](https://github.com/hrkcz001). Packages are downloaded from their
-projects' GitHub releases; this repository contains the installation manifests.
-
-## Packages
-
-| Package | What it does | Links |
-| --- | --- | --- |
-| `broiler` | DDC/CI brightness and contrast control for external monitors, with a tray interface and CLI. | [Project and usage](https://github.com/hrkcz001/broiler#readme) · [Releases](https://github.com/hrkcz001/broiler/releases) · [Manifest](bucket/broiler.json) |
-| `paveconel` | Embedded-controller fan control for HP Pavilion Gaming 15-ec1xxx laptops, with a separate read-only viewer. Hardware-specific; check the project's compatibility and safety notes first. | [Project and usage](https://github.com/hrkcz001/paveconel#readme) · [Releases](https://github.com/hrkcz001/paveconel/releases) · [Manifest](bucket/paveconel.json) |
-| `scoopup` | PowerShell module for managing user-defined Scoop package bundles with bounded parallel download prefetch. | [Project and usage](https://github.com/hrkcz001/scoopup#readme) · [Releases](https://github.com/hrkcz001/scoopup/releases) · [Manifest](bucket/scoopup.json) |
-| `vitrina` | Managed Vitrina interface for Firefox Developer Edition, with explicit deployment into the browser's Scoop profile. | [Project and usage](https://github.com/hrkcz001/vitrina#readme) · [Releases](https://github.com/hrkcz001/vitrina/releases) · [Manifest](bucket/vitrina.json) |
+Windows application manifests maintained by [hrkcz001](https://github.com/hrkcz001). Packages come from the projects' GitHub releases.
 
 ## Installation
 
-Install [Scoop](https://scoop.sh/) first, then add this bucket from PowerShell:
+Install [Scoop](https://scoop.sh/), then add the bucket from PowerShell:
 
 ```powershell
 scoop bucket add hrkcz001 https://github.com/hrkcz001/scoop_bucket
-```
-
-Install only the packages you want:
-
-```powershell
 scoop install hrkcz001/broiler
-scoop install hrkcz001/paveconel
-scoop install hrkcz001/scoopup
 ```
 
-Vitrina requires the `versions` bucket for its Firefox Developer Edition dependency:
+## Packages
 
-```powershell
-scoop bucket add versions
-scoop install hrkcz001/vitrina
-# Close Firefox Developer Edition before deploying the interface.
-vitrina repair
-vitrina status
-```
+| Package | Purpose | Scoop version | Downloads |
+| --- | --- | --- | --- |
+| [Broiler](https://github.com/hrkcz001/broiler) | DDC/CI monitor profiles, tray and CLI. | [![Scoop version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhrkcz001%2Fscoop_bucket%2Fmaster%2Fbucket%2Fbroiler.json&query=%24.version&label=Scoop&color=b6a16b&style=flat-square)](https://github.com/hrkcz001/scoop_bucket/blob/master/bucket/broiler.json) | [Releases](https://github.com/hrkcz001/broiler/releases) |
+| [Paveconel](https://github.com/hrkcz001/paveconel) | HP Pavilion Gaming EC fan control and telemetry. In development; hardware-specific. | [![Scoop version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhrkcz001%2Fscoop_bucket%2Fmaster%2Fbucket%2Fpaveconel.json&query=%24.version&label=Scoop&color=b6a16b&style=flat-square)](https://github.com/hrkcz001/scoop_bucket/blob/master/bucket/paveconel.json) | [Releases](https://github.com/hrkcz001/paveconel/releases) |
+| [ScoopUP](https://github.com/hrkcz001/scoopup) | User-defined Scoop bundles with parallel download prefetch. | [![Scoop version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhrkcz001%2Fscoop_bucket%2Fmaster%2Fbucket%2Fscoopup.json&query=%24.version&label=Scoop&color=b6a16b&style=flat-square)](https://github.com/hrkcz001/scoop_bucket/blob/master/bucket/scoopup.json) | [Releases](https://github.com/hrkcz001/scoopup/releases) |
+| [Vitrina](https://github.com/hrkcz001/vitrina) | Managed Firefox Developer Edition interface. In development. | [![Scoop version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhrkcz001%2Fscoop_bucket%2Fmaster%2Fbucket%2Fvitrina.json&query=%24.version&label=Scoop&color=b6a16b&style=flat-square)](https://github.com/hrkcz001/scoop_bucket/blob/master/bucket/vitrina.json) | [Releases](https://github.com/hrkcz001/vitrina/releases) |
 
-### Package-specific setup
+Click a version badge to inspect its manifest. Install any package with `scoop install hrkcz001/<package>`.
 
-- **Broiler:** Windows startup is opt-in. Enable it in the tray Settings window
-  or run `broiler settings set startup.launch_at_login true`. Configuration is
-  stored in Scoop's persisted `data` directory; inspect paths with
-  `broiler paths --json`. Existing AppData settings require explicit migration.
-- **Paveconel:** installation does not enable Windows startup or install, restart
-  or reconfigure the cooling service or kernel driver. It includes its own
-  WinRing0 driver and does not require NoteBook FanControl. Follow the
-  [project documentation](https://github.com/hrkcz001/paveconel#readme) for supported
-  hardware and elevated setup. Scoop persists `paveconel.toml`.
-- **ScoopUP:** no bundle definitions are included. Define bundles and load the
-  module in your PowerShell profile as shown below.
-- **Vitrina:** deployment is explicit through `vitrina repair`. It disables Firefox
-  and Vitrina self-updates so updates stay under Scoop's control. Close Firefox
-  before deployment or uninstall. Removing Vitrina preserves the existing Firefox
-  profile and does not remove the Firefox dependency.
-
-Example ScoopUP configuration for `$PROFILE`:
-
-```powershell
-$Global:ScoopSets = @{ tools = @('main/git') }
-$root = if ($env:SCOOP) { $env:SCOOP } else { Join-Path $HOME 'scoop' }
-Import-Module (Join-Path $root 'apps/scoopup/current/ScoopUP.psd1')
-Set-Alias sup Invoke-ScoopUP
-```
-
-Restart PowerShell after upgrading ScoopUP, or reload it with `Import-Module -Force`.
-See each project's README for its complete configuration and usage instructions.
-
-## Updating and removal
-
-Refresh Scoop and bucket manifests, then update the installed packages you use:
+## Usage
 
 ```powershell
 scoop update
-scoop update broiler paveconel scoopup vitrina
-```
-
-Only include packages you have installed. After a Vitrina update, close Firefox
-and run `vitrina repair` if `vitrina status` reports a pending deployment.
-
-Remove an individual package or stop using the bucket:
-
-```powershell
+scoop update broiler
 scoop uninstall broiler
 scoop bucket rm hrkcz001
 ```
 
-A normal uninstall preserves Scoop-managed persisted data. Use `scoop uninstall -p`
-only when you also intend to delete that package's persisted data. Removing the
-bucket itself does not uninstall its applications. Vitrina's independently owned
-Firefox profile remains with the Firefox package even when Vitrina is purged.
+Replace `broiler` with the installed package you want to manage. Removing the bucket does not uninstall its apps. Ordinary uninstall retains Scoop-persisted data; `-p` explicitly deletes it.
 
-## Repository
+## Notes
 
-- [Package manifests](bucket/)
-- [Validation workflow](https://github.com/hrkcz001/scoop_bucket/actions/workflows/ci.yml)
-- [Report a bucket installation or manifest issue](https://github.com/hrkcz001/scoop_bucket/issues)
-- [Scoop manifest documentation](https://github.com/ScoopInstaller/Scoop/wiki/App-Manifests)
+- Broiler needs DDC/CI enabled on an external monitor. Startup and AppData migration are opt-in.
+- Paveconel installation does not configure or restart the cooling service or driver. Read its hardware and safety notes before setup. Never delete a package directory still backing a registered service or loaded driver.
+- ScoopUP needs bundle definitions and a module import in your PowerShell profile. Installation does not edit the profile.
+- Vitrina needs `scoop bucket add versions`. Close Firefox, then run `vitrina repair` before first launch. Deployment disables Firefox and Vitrina self-updates; update with Scoop. Removing Vitrina preserves the Firefox profile and dependency.
 
-Report application bugs in the corresponding project's issue tracker.
-The bucket is distributed under the [Unlicense](LICENSE); each application keeps
-its own license, declared in its manifest and upstream repository.
+Each project's README covers configuration. Report app bugs in its own issue tracker and manifest problems [here](https://github.com/hrkcz001/scoop_bucket/issues).
 
-README author: [Hermes Agent](https://github.com/NousResearch/hermes-agent).
+## License
+
+[Unlicense](LICENSE) for the bucket. Applications keep the licenses declared in their manifests.
+
+Documentation edited with help from [Hermes Agent](https://github.com/NousResearch/hermes-agent).
